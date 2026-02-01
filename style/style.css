@@ -1,0 +1,293 @@
+/* Variables */
+:root{
+    --white: #FFFFFF;
+    --black: #000000;
+    --grey-500: #716F6F;
+    --grey-200: #DCDCDC;
+    --grey-100: #F0F0F0;
+    --red-400: #FF5959;
+    --purple-500: #854DFF;
+}
+
+@font-face {
+    font-family: 'Poppis-Bold';
+    src: url(../assets/fonts/Poppins-Bold.ttf);
+}
+
+@font-face {
+    font-family: 'Poppis-ExtraBoldItalic';
+    src: url(../assets/fonts/Poppins-ExtraBoldItalic.ttf);
+}
+
+@font-face {
+    font-family: 'Poppis-Italic';
+    src: url(../assets/fonts/Poppins-Italic.ttf);
+}
+
+
+/* Rests y utilidades */
+
+html{
+    font-size: 62.5%;
+    box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: inherit;
+}
+
+body{
+    background-color: var(--grey-100);
+}
+
+.date-pages{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.date-container{
+    width: 34.3rem;
+    height: 48.2rem;
+    padding: 4.8rem 2.4rem;
+    border-radius: 2.4rem 2.4rem 10rem 2.4rem;
+    background-color: var(--white);
+    display: flex;
+    flex-direction: column;
+    gap: 4.8rem;
+}
+
+@media(min-width: 768px){
+    .date-container{
+        width: 68.6rem;
+        height: 70.7rem;
+        padding: 5.6rem;
+        gap: 6.4rem; 
+        border-radius: 2.4rem 2.4rem 20rem 2.4rem;
+    }
+}
+
+@media(min-width: 1024px){
+    .date-container{
+        width: 84rem;
+        height: 64.3rem;
+    }
+}
+
+.dates{
+    display: flex;
+    gap: 1.6rem;
+}
+
+@media(min-width: 768px){
+    .dates{
+        gap: 3.2rem;
+    }
+}
+
+.day-container,
+.month-container,
+.year-container{
+    display: flex;
+    flex-direction: column;
+}
+
+.day,
+.month,
+.year{
+    font-family: 'Poppis-Bold';
+    font-size: 1.2rem;
+    color: var(--grey-500);
+    text-align: left;
+    line-height: 150%;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+@media(min-width: 768px){
+    .day,
+    .month,
+    .year{
+        font-size: 1.4rem;
+    }
+}
+
+.input-date{
+    width: 8.7rem;
+    height: 4.6rem;
+    border-radius: .8rem;
+    border: none;
+    padding: .8px 1.6rem;
+    border: 1px solid var(--grey-200);
+    font-family: 'Poppis-Bold';
+    font-size: 2rem;
+    line-height: 150%;
+    text-align: left;
+    color: var(--black);
+    text-transform: uppercase;
+    caret-color: var(--purple-500);
+    outline: none;
+}
+
+.input-date::placeholder{
+    color: var(--grey-500)
+}
+
+@media(min-width: 768px){
+    .input-date{
+        width: 17rem;
+        height: 6.4rem;
+        padding: .8rem 2.4rem;
+        font-size: 3.2rem;
+    }
+}
+
+/* DIVISION */
+.divide-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.divisor {
+    border: none;
+    border-top: 1px solid var(--grey-200);
+    width: 100%;
+    margin: 0;
+}
+
+.btn-result {
+    position: absolute;
+    left: 50%; /* Centro en tablet/móvil */
+    transform: translateX(-50%);
+    border: none;
+    width: 6.4rem;
+    height: 6.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 100%;
+    background-color: var(--purple-500);
+    cursor: pointer;
+    transition: left 0.3s ease, transform 0.3s ease;
+}
+
+.btn-result:hover {
+    background-color: var(--black);
+}
+
+@media(min-width: 768px) {
+    .btn-result {
+        width: 9.6rem;
+        height: 9.6rem;
+    }
+}
+
+@media(min-width: 1024px) {
+    .btn-result {
+        left: auto;
+        right: 0;
+        transform: translateX(0);
+    }
+}
+
+/* RESULTS CONTAINER */
+.results-container{
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+/* DATE */
+.result-date,
+.result-month,
+.result-year{
+    display: flex;
+    flex-direction: row;
+    gap: .8rem;
+}
+
+.days-label,
+.month-label,
+.years-label{
+    color: var(--black);
+    line-height: 110%;
+    letter-spacing: -2px;
+    font-size: 5.6rem;
+    font-family: 'Poppis-ExtraBoldItalic';
+}
+
+@media(min-width: 768px){
+    .days-label,
+    .month-label,
+    .years-label{
+        font-size: 10.4rem;
+    }
+}
+
+.days-value,
+.month-value,
+.years-value{
+    color: var(--purple-500);
+    font-size: 5.6rem;
+    letter-spacing: -2px;
+    line-height: 110%;
+    font-family: 'Poppis-ExtraBoldItalic';
+}
+
+@media(min-width: 768px){
+    .days-value,
+    .month-value,
+    .years-value{
+        font-size: 10.4rem;
+    }
+}
+
+/*! ERROR */
+
+/* Mensaje de error */
+.error-message {
+    font-family: 'Poppis-Italic';
+    font-size: 1.2rem;
+    color: var(--red-400);
+    margin-top: .8rem;
+    display: none; /* Oculto por defecto */
+    line-height: 150%;
+}
+
+@media(min-width: 768px) {
+    .error-message {
+        font-size: 1.4rem;
+    }
+}
+
+/* Mostrar mensaje cuando hay error */
+.error-message.show {
+    display: block;
+}
+
+/* Label con error */
+.day.error,
+.month.error,
+.year.error {
+    color: var(--red-400);
+}
+
+/* Input con error */
+.input-date.error {
+    border: 1px solid var(--red-400);
+}
+
+.input-date.error:focus {
+    border: 1px solid var(--red-400);
+    outline: none;
+}
+
+/* Placeholder sigue visible en estado de error */
+.input-date.error::placeholder {
+    color: var(--grey-500);
+}
