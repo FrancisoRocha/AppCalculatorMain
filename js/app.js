@@ -102,6 +102,45 @@ btnResult.addEventListener('click', (e) => {
         errorMessage[2].textContent = '';
     }
 
+    //Validar que day, month y year no tengan la clase error
+    if(!inputDay.classList.contains('error') && !inputMonth.classList.contains('error') && !inputYear.classList.contains('error')){
+
+        const agePeople = new Date(year, month-1, day) 
+        const currentDate = new Date()
+
+        // Fecha de nacimiento
+        const yearBirth = agePeople.getFullYear();
+        const monthBirth = agePeople.getMonth();
+        const dayBirth = agePeople.getDate();
+
+        //Fecha actual
+        const yearCurrent = currentDate.getFullYear();
+        const monthCurrent = currentDate.getMonth();
+        const dayCurrent = currentDate.getDate();
+
+        let years = yearCurrent - yearBirth;
+
+        if( monthCurrent < monthBirth ){
+            years = years - 1;
+        } else if( monthCurrent === monthBirth && dayCurrent < dayBirth ) {
+            years = years - 1;
+        }
+
+        /*
+            Todo: Realizar la validacion de los meses y dias
+        */
+        let months = monthCurrent - monthBirth;
+
+        if( monthCurrent < monthBirth ){
+            months = months - 1; 
+        }
+
+        let days = dayCurrent - dayBirth;
+
+    } else {
+        console.log('Caso contrario');
+    }
+
 })
 
 
