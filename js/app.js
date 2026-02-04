@@ -126,16 +126,25 @@ btnResult.addEventListener('click', (e) => {
             years = years - 1;
         }
 
-        /*
-            Todo: Realizar la validacion de los meses y dias
-        */
+
         let months = monthCurrent - monthBirth;
 
-        if( monthCurrent < monthBirth ){
-            months = months - 1; 
+        if ( dayCurrent < dayBirth ) {
+            months = months - 1;
         }
 
-        let days = dayCurrent - dayBirth;
+        if( months < 0 ){
+            months = months + 12;
+        }
+
+        let days;
+        
+        if( dayCurrent >= dayBirth ){
+            days = dayCurrent - dayBirth;
+        } else {
+            const daysInPreviousMonth = new Date(yearCurrent, monthCurrent, 0).getDate();
+            days = daysInPreviousMonth - dayBirth + dayCurrent;
+        }
 
     } else {
         console.log('Caso contrario');
