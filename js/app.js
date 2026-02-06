@@ -145,10 +145,15 @@ btnResult.addEventListener('click', (e) => {
             const daysInPreviousMonth = new Date(yearCurrent, monthCurrent, 0).getDate();
             days = daysInPreviousMonth - dayBirth + dayCurrent;
         }
+        //Mostrar los resultados
+        daysValue.textContent = days;
+        monthValue.textContent = months;
+        yearsValue.textContent = years;
 
     } else {
         console.log('Caso contrario');
     }
+
 
 })
 
